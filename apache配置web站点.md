@@ -54,7 +54,30 @@ Options Indexes FollowSymLinks #O目录浏览 #Followsymlinks:可以用连接，
 
 设置Apache serve 随开机启动
 
-成功启动Apache，本例监听端口为8080，在浏览器输,166.111.69.50:8080，可以看到Apache的默认主页
+成功启动Apache，本例监听端口为8080，在浏览器输,166.111.69.50:8080，可以看到Apache的默认主页，把默认主页替换为自己的项目主页
 
+1、取消apache默认欢迎页：它会显示目录，列表，图标
+
+    vim /etc/httpd/conf.d/welcome.conf
+
+#<LocationMatch "^/+$">   #把红色内容注释
+
+#    Options -Indexes
+
+#    ErrorDocument 403 /error/noindex.html
+
+#</LocationMatch>
+
+此时重启服务，service httpd restart
+
+会看到默认主页显示的是默认目录，把项目代码放在/var/www/html目录下，首页命名为index。
+
+重启服务，打开166.111.69.50:8080
+
+看到项目。完成。
+
+**tips:**如果在过程中遇到端口被占用的情况，1可以查看端口的pid，kill pid
+
+2可以在配置文件中更换listen的端口号
 
 
